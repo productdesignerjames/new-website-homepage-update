@@ -33,9 +33,10 @@ function Header() {
   return <>
     <div className="topbar"><div className="container topbar-inner"><div><a href={`${site}/offers.html`}>Offers</a><a href="https://www.britishgas.co.uk/business/">Business</a><a href={`${site}/landlords.html`}>Landlord</a><a href={`${site}/accessibility.html`}>Accessibility toolbar</a></div><span className="lights-on"><img src={asset('lights-on.svg')} alt="" />Lights on</span></div></div>
     <header className="header"><div className="container nav">
-      <a href="/" aria-label="British Gas home"><img className="logo" src={asset('logo.svg')} alt="British Gas" /></a>
+      <a href="/" aria-label="British Gas home"><picture className="logo"><source media="(max-width:767px)" srcSet={asset('logo-icon.svg')} /><img src={asset('logo.svg')} alt="British Gas" /></picture></a>
       <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         {['Energy', 'Products', 'Servicing', 'Repairs', 'Cover', 'Help'].map((item) => <a key={item} href={`${site}/${item.toLowerCase()}.html`}>{item}</a>)}
+        <div className="mobile-nav-actions"><a href={`${site}/search.html`}>Search</a><LinkButton href={`${site}/identity/`} primary>Login</LinkButton></div>
       </nav>
       <div className="nav-actions"><a className="search-link" href={`${site}/search.html`} aria-label="Search">⌕</a><LinkButton href={`${site}/identity/`} primary>Login</LinkButton><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? '×' : '☰'}</button></div>
     </div></header>
