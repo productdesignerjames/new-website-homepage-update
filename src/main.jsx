@@ -155,11 +155,11 @@ function Benefits() {
     setActive(index);
     const container = track.current;
     const card = container?.children[index];
-    if (container && card) container.scrollTo({ left: container.scrollLeft + card.getBoundingClientRect().left - container.getBoundingClientRect().left, behavior: 'instant' });
+    if (container && card) container.scrollTo({ left: container.scrollLeft + card.getBoundingClientRect().left - container.getBoundingClientRect().left - parseFloat(getComputedStyle(container).paddingLeft), behavior: 'instant' });
   };
   const syncActiveCard = () => {
     if (!track.current || window.innerWidth >= 768) return;
-    const trackLeft = track.current.getBoundingClientRect().left;
+    const trackLeft = track.current.getBoundingClientRect().left + parseFloat(getComputedStyle(track.current).paddingLeft);
     const cards = Array.from(track.current.children);
     const closest = cards.reduce((best, card, index) => Math.abs(card.getBoundingClientRect().left - trackLeft) < Math.abs(cards[best].getBoundingClientRect().left - trackLeft) ? index : best, 0);
     setActive(closest);
